@@ -146,3 +146,47 @@ graph TD
    ... 
   )
 ``` 
+### Separar el Hook useIdioma del Context
+
+#### Arquitectura de Archivos
+```javascript
+src/
+├── hooks/
+│ ├── index.js //➞ Punto de entrada único para los hooks
+│ ├── useCarta.js //➞ Hook de datos de la carta
+│ └── useIdioma.js //➞ Hook del contexto de idioma
+└── contexts/
+└── IdiomaContext.jsx //➞ Proveedor del contexto
+```
+
+#### 1.  Separamos el hook del Context
+ 
+  ```jsx
+  // src/hooks/useIdioma.js
+  import { useContext } from 'react';
+  import { IdiomaContext } from '@contexts/IdiomaContext';
+
+  export const useIdioma = () => {
+    const context = useContext(IdiomaContext);
+  
+    if (!context) {
+      throw new Error('useIdioma debe usarse dentro de un IdiomaProvider');
+    }
+  
+    return context; // Retorna { idiomaActual, traduce, cambioDeIdioma }
+  };
+  export default useIdioma;
+  ``` 
+#### 2. Creamos un index.js para centralizar los hooks
+ ```jsx
+ export { default as useCarta } from './useCarta';
+ export { default as useIdioma } from './useIdioma';
+ ```
+#### 3. Correccion de rutas en useCarta y resto de componentes 
+  ```jsx
+     //useCarta.js
+     import { useIdioma } from '@hooks'; // Nueva ruta con alias
+      
+     // Componente cualquiera
+     import { useIdioma, useCarta } from '@hooks';
+  ```
