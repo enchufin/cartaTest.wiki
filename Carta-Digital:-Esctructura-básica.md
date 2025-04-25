@@ -2,9 +2,9 @@
 ```javascript
 src/
 ├── data/
-│ └── carta.json # Datos de la carta (grupos, secciones, items)
+│ └── carta.json //➞ Datos de la carta (grupos, secciones, items)
 ├── hooks/
-│ └── useCarta.js # Hook gestor de datos (API intermedia)
+│ └── useCarta.js //➞ Hook gestor de datos (API intermedia)
 └── componentes/
 ├── grupo/Grupo.jsx
 ├── seccion/Seccion.jsx
