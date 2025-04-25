@@ -133,7 +133,7 @@ graph TD
 ## Anexo
 ### Modificación de texto Precio hardcodeado para aplicar la traducción
  ```javascript
- import { useIdioma } from '@contexts/IdiomaContext'; // Añade la importación del hook del context
+ import { useIdioma } from '@contexts/IdiomaContext'; // Añadimos la importación del hook del context
   ...
  const Item = ({ itemId }) => {
   const { traduce } = useIdioma(); // Obtenemos la función de traducción
@@ -141,7 +141,7 @@ graph TD
   return (
    ... 
       <p>
-        {traduce('menu.precio')}: {item.precio?.toFixed(2)}€ // el path del JSON en un string 
+        {traduce('menu.precio')}: {item.precio?.toFixed(2)}€ {/* el path del JSON en un string */}
       </p>
    ... 
   )
