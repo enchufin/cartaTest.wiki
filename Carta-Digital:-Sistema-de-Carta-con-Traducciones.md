@@ -15,7 +15,7 @@ src/
 └── Item.jsx //➞ Detalle de cada ítem (nombre, precio, descripción)
 ```
 
-## Principales Desafíos y Soluciones
+## Errores y Soluciones
 
 ### 1. **Claves Duplicadas en React (`key={[object Object]}`)**
 - **Causa:** Usar objetos como keys en `.map()`.
