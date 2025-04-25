@@ -129,3 +129,20 @@ graph TD
     IdiomaProvider --> useCarta
     Item -->|Muestra| Precio/Descripción
 ```
+
+## Anexo
+### Modificación de texto Precio hardcodeado para aplicar la traducción
+ ```javascript
+ import { useIdioma } from '@contexts/IdiomaContext'; // Añade la importación del hook del context
+  ...
+ const Item = ({ itemId }) => {
+  const { traduce } = useIdioma(); // Obtenemos la función de traducción
+   ...
+  return (
+   ... 
+      <p>
+        {traduce('menu.precio')}: {item.precio?.toFixed(2)}€ // el path del JSON en un string 
+      </p>
+   ... 
+  )
+``` 
