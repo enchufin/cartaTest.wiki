@@ -190,3 +190,11 @@ src/
      // Componente cualquiera
      import { useIdioma, useCarta } from '@hooks';
   ```
+
+```mermaid
+graph LR
+    A[Componentes] --> B[hooks/index.js]
+    B --> C[useCarta.js]
+    B --> D[useIdioma.js]
+    D --> E[contexts/IdiomaContext.jsx]
+```
