@@ -45,11 +45,10 @@ src/
   ```
 
    ```javascript
-
-        // IdiomaProvider.jsx (lógica mejorada)
+       // IdiomaProvider.jsx (lógica mejorada)
        const traduce = (key) => {
           // ... 
-                return typeof resultado === 'object' ? resultado[idiomaActual] || '' : resultado;
+       return typeof resultado === 'object' ? resultado[idiomaActual] || '' : resultado;
        };
    ```
 
