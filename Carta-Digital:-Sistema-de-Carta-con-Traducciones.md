@@ -52,42 +52,80 @@ src/
        };
    ```
 
-3. Importaciones Incorrectas (Cannot find module)
-Causa:
+### 3. Importaciones Incorrectas (Cannot find module)
 
-Alias mal configurados en Vite.
+- **Causa:** 
 
-Archivos index.js con exports inconsistentes.
+  - Alias mal configurados en Vite.
 
-Solución:
+  - Archivos index.js con exports inconsistentes.
 
-javascript
-// vite.config.js
-resolve: {
-  alias: {
-    '@componentes': path.resolve(__dirname, './src/componentes'),
-    '@hooks': path.resolve(__dirname, './src/hooks')
-  }
-}
-4. Estado de Idioma No Actualizaba Componentes
-Causa: El SelectorIdioma no estaba conectado al contexto.
+- **Solución:**
 
-Solución:
+     ```javascript
+      // vite.config.js
+     resolve: {
+       alias: {
+         '@componentes': path.resolve(__dirname, './src/componentes'),
+         '@hooks': path.resolve(__dirname, './src/hooks')
+       }
+    }
+    ```
 
-jsx
-const SelectorIdioma = () => {
-  const { cambioDeIdioma } = useIdioma(); // Conectado al contexto
-  // ...
-};
-Lecciones Aprendidas 📚
-Estructura de JSONs:
+### 4. Estado de Idioma No Actualizaba Componentes
 
-Mantener consistencia entre carta.json y traducciones.json.
+- **Causa:**  El SelectorIdioma no estaba conectado al contexto.
 
-Usar strings vacíos ("") en lugar de objetos para valores nulos.
 
-Claves Únicas en React:
+- **Solución:**
 
-Siempre usar identificadores únicos (ej: id) como key en listas.
+  ```jsx
+    const SelectorIdioma = () => {
+      const { cambioDeIdioma } = useIdioma(); // Conectado al contexto
+      // ...
+     };
+  ```
 
-Flujo de Traducciones:
+## Notas
+
+### 1. Estructura de JSONs:
+
+ - Mantener consistencia entre carta.json y traducciones.json.
+
+ - Usar strings vacíos ("") en lugar de objetos para valores nulos.
+
+### 2. Claves Únicas en React:
+
+  - Siempre usar identificadores únicos (ej: id) como key en listas.
+
+### 3. Flujo de Traducciones:
+ ```mermaid
+      graph LR
+      A[traducciones.json] --> B(IdiomaProvider)
+      B --> C(useCarta)
+      C --> D[Componentes]
+      D -->|actualiza idioma| B
+  ```
+
+### 4. Validación de Datos:
+
+  - Usar operadores de opcionalidad (?.) y fallbacks (|| '').
+
+  - Implementar checks en funciones críticas:
+
+     ```javascript
+     const item = useItem('coca_cola');
+     if (!item?.descripcion) return null; // Evita renderizar descripción vacía
+     ```
+## Diagrama de Flujo de Datos
+```mermaid
+graph TD
+    JSON[carta.json] --> useCarta
+    useCarta --> NavPrincipal
+    useCarta --> Grupo
+    Grupo --> Seccion
+    Seccion --> Item
+    traducciones.json --> IdiomaProvider
+    IdiomaProvider --> useCarta
+    Item -->|Muestra| Precio/Descripción
+```
