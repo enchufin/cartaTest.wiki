@@ -88,6 +88,35 @@ const getPrecio = (grupoId, seccionId, itemId) => {
   }
 };
 ```
+### Notas:
+Uso de la propiedad `raw` en el hook `usePrecio.js`:
+
+Se incluye para mantener el valor numérico original del precio sin formatear, y tiene dos propósitos clave:
+
+1. Conservar el dato original para cálculos futuros
+2. Separar presentación de datos
+
+ejemplo:
+```jsx
+// Supongamos que raw = 8.00
+const aplicarDescuento = (precioRaw, descuento) => precioRaw * (1 - descuento);
+aplicarDescuento(precio.raw, 0.2); // 6.40
+```
+```jsx
+return {
+  tipo: 'fijo',
+  valor: `${precioData.precio.toFixed(2)}€`, // Para mostrar (ej: "8.00€")
+  raw: precioData.precio                     // Para cálculos (ej: 8.00)
+};
+```
+```jsx
+precioData.formato.map(f => ({
+  nombre: traduce(`formato.${f.id}.nombre`),
+  precio: `${f.precio.toFixed(2)}€`, // Para UI
+  raw: f.precio                      // Para cálculos
+}))
+```
+
 ## 3. Componente PrecioItem.jsx
 Presenta los precios según su tipo, usando el paso de props grupoId, seccionId e itemId. Por lo que es necesario **modificar el resto de componentes** para ir heredando los ID de grupo, sección e item. Uso de props 
 
@@ -117,7 +146,7 @@ const PrecioItem = ({ grupoId, seccionId, itemId }) => {
 ```
 
 ## Uso de Props para enrutar en precios.json
-Para evitar búsquedas costosas con las que ubicar el precio de cada item y no tener que recorrer arrays me decido por ir pasando las ID
+Para evitar búsquedas costosas con las que ubicar el precio de cada item y no tener que recorrer arrays, decido ir pasando las ID a medida que las obtengo
 
 **1. Flujo Explícito y Predecible:**
 
@@ -136,3 +165,9 @@ Para evitar búsquedas costosas con las que ubicar el precio de cada item y no t
  - Si en un futuro cambia la estructura de la carta (ej: nuevos grupos o secciones), solo debes ajustar las props en los componentes afectados, sin tocar lógica de estado.
 
 
+```mermaid
+graph TD
+  Grupo -->|pasa grupoId| Seccion
+  Seccion -->|pasa grupoId + seccionId| Item
+  Item -->|pasa grupoId + seccionId| PrecioItem
+```
